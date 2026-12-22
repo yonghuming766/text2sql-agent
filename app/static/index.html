@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Campus Insight：可审计、可评测的校园零售中文 Text-to-SQL 数据分析 Agent（离线规则 provider 非 LLM）。">
+  <title>Campus Insight · Text-to-SQL Agent</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#ask">跳到提问区</a>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Campus Insight 首页">
+        <span class="brand-mark" aria-hidden="true">CI</span>
+        <span class="brand-text">
+          <strong>Campus Insight</strong>
+          <small>Text-to-SQL Agent</small>
+        </span>
+      </a>
+      <nav class="top-actions" aria-label="页面导航">
+        <span id="topProviderBadge" class="pill pill-warn">检查运行模式…</span>
+        <a class="top-link" href="#eval">评测证据</a>
+        <a class="top-link" href="#history">历史</a>
+        <a class="top-link" href="/openapi.json" target="_blank" rel="noopener">OpenAPI</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="heroTitle">
+        <p class="eyebrow">CAMPUS RETAIL · DATA AGENT</p>
+        <h1 id="heroTitle">用中文问数据，<br><em>每一步都可审计。</em></h1>
+        <p class="lede">
+          面向校园零售经营分析的 Text-to-SQL Agent：把自然语言问题变成受控 SQL，
+          在只读 SQLite 上真实执行，并返回 SQL、结果表、确定性摘要和逐次尝试 Trace。
+        </p>
+        <div class="hero-chips" aria-label="项目特性">
+          <span>7 张业务表 · 1,500 笔订单</span>
+          <span>72 道自造固定题</span>
+          <span>只读连接 + 静态 Guard + Authorizer</span>
+          <span>最多 2 次错误反馈重试</span>
+          <span>零外网 CDN</span>
+        </div>
+      </section>
+
+      <div class="notice-strip" role="note">
+        <span class="notice-mark" aria-hidden="true">i</span>
+        <p>
+          <strong>当前默认是离线规则/模板 provider，不是 LLM。</strong>
+          它用 65 条手写模式规则 + 词典在本地确定性生成 SQL，无需网络与密钥。
+          只有配置 <code>T2S_LLM_BASE_URL</code>、<code>T2S_LLM_API_KEY</code>、<code>T2S_LLM_MODEL</code>
+          后，OpenAI-compatible LLM 模式才会启用；未配置时显式返回不可用，不会静默假装调用大模型。
+        </p>
+      </div>
+
+      <section class="workspace" aria-label="提问与运行状态">
+        <section class="card ask-card" id="ask">
+          <div class="card-head">
+            <div>
+              <p class="eyebrow">ASK</p>
+              <h2>向校园零售库提问</h2>
+            </div>
+            <span class="small muted">Ctrl / ⌘ + Enter 提交</span>
+          </div>
+
+          <label class="sr-only" for="questionInput">输入中文问题</label>
+          <textarea
+            id="questionInput"
+            class="question-input"
+            rows="3"
+            spellcheck="false"
+            placeholder="例如：按门店统计2025年11月的销售额，从高到低排列。"
+          ></textarea>
+
+          <div class="examples" id="examples" aria-label="示例问题"></div>
+
+          <div class="ask-controls">
+            <div class="field">
+              <label for="providerSelect">Provider（显式标注）</label>
+              <select id="providerSelect">
+                <option value="auto">自动选择</option>
+                <option value="offline_rules">离线规则 / 模板（非 LLM）</option>
+                <option value="openai_compatible" disabled>OpenAI-compatible LLM（未配置）</option>
+              </select>
+            </div>
+            <button id="askBtn" class="btn btn-primary" type="button">
+              <span class="btn-label">生成 SQL 并执行</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+          <p id="providerNote" class="provider-note">正在读取运行模式…</p>
+
+          <div id="askError" class="alert alert-error" role="alert" hidden></div>
+          <p id="askStatus" class="sr-only" aria-live="polite"></p>
+
+          <section id="resultArea" class="result" hidden aria-label="提问结果">
+            <div class="result-head">
+              <div class="result-pills">
+                <span id="resultStatus" class="pill"></span>
+                <span id="resultProvider" class="pill pill-ghost"></span>
+              </div>
+              <span id="resultMeta" class="small muted"></span>
+            </div>
+            <p id="resultSummary" class="result-summary"></p>
+            <p id="resultExplanation" class="result-explanation"></p>
+
+            <div class="sql-block">
+              <div class="sql-head">
+                <span>SQL</span>
+                <button id="copySql" class="copy-btn" type="button">复制</button>
+              </div>
+              <pre id="sqlText" tabindex="0"></pre>
+            </div>
+
+            <div id="tableWrap" class="table-wrap"></div>
+            <div class="trace">
+              <div class="trace-title">
+                <h3>执行 Trace</h3>
+                <span class="small muted">每次尝试的真实状态与耗时</span>
+              </div>
+              <div id="traceList"></div>
+            </div>
+          </section>
+        </section>
+
+        <aside class="rail" aria-label="系统与评测概览">
+          <section class="card status-card">
+            <div class="card-head compact">
+              <div>
+                <p class="eyebrow">SYSTEM</p>
+                <h2>运行状态</h2>
+              </div>
+              <span id="healthDot" class="dot dot-idle" aria-hidden="true"></span>
+            </div>
+            <dl class="status-list">
+              <div><dt>服务</dt><dd id="healthText">检查中…</dd></div>
+              <div><dt>默认 Provider</dt><dd id="defaultProvider">—</dd></div>
+              <div><dt>真实 LLM</dt><dd id="llmStatus">—</dd></div>
+              <div><dt>业务数据库</dt><dd id="dbStatus">—</dd></div>
+              <div><dt>安全限制</dt><dd id="limitsStatus">—</dd></div>
+            </dl>
+            <p class="tiny muted">LLM 密钥只从环境变量读取，页面与响应不会返回密钥。</p>
+          </section>
+
+          <section class="card snapshot-card" aria-labelledby="snapshotTitle">
+            <div class="card-head compact">
+              <div>
+                <p class="eyebrow">SNAPSHOT</p>
+                <h2 id="snapshotTitle">归档实测概览</h2>
+              </div>
+              <span class="pill pill-label">非 LLM</span>
+            </div>
+            <div id="evalSnapshot" class="snapshot-body">
+              <p class="empty">正在读取评测证据…</p>
+            </div>
+            <a class="text-link" href="#eval">查看完整方法与限制 ↓</a>
+          </section>
+        </aside>
+      </section>
+
+      <section class="card eval-section" id="eval" aria-labelledby="evalTitle">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">EVIDENCE</p>
+            <h2 id="evalTitle">离线实测 · 自我回归</h2>
+          </div>
+          <div class="eval-actions">
+            <span class="pill pill-label">synthetic / self-contained</span>
+            <button id="runEvalBtn" class="btn btn-secondary" type="button">即时重跑（1 次/题）</button>
+          </div>
+        </div>
+        <p class="section-lede">
+          评测集为本项目手写的校园零售中文问题，<strong>不是公开 benchmark</strong>；
+          下面的数字来自 <code>scripts/run_eval.py</code> 对本地数据库的真实运行。
+          离线规则与题集同源，成绩只说明流程与规则在本域内自洽，不能外推为真实 LLM 效果。
+        </p>
+        <div id="evalRunNote" class="alert alert-info" hidden></div>
+        <div id="evalError" class="alert alert-error" role="alert" hidden></div>
+        <div id="evalBody">
+          <p class="empty">正在读取归档评测报告…</p>
+        </div>
+      </section>
+
+      <section class="card history-section" id="history" aria-labelledby="historyTitle">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">HISTORY</p>
+            <h2 id="historyTitle">最近提问</h2>
+          </div>
+          <span id="historyCount" class="small muted"></span>
+        </div>
+        <div id="historyError" class="alert alert-error" role="alert" hidden></div>
+        <div id="historyList" class="history-list">
+          <p class="empty">正在读取历史…</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p><strong>Campus Insight</strong> · Python 3.12 · FastAPI · SQLite（stdlib sqlite3）· 原生 HTML / CSS / JS</p>
+      <p>
+        本项目是求职作品与实验项目，不是生产系统。默认离线模式不是 LLM；真实 LLM 模式在本构建环境未配置、未实测，
+        只通过 MockTransport 单元测试验证协议。完整限制见 README 与评测报告。
+      </p>
+    </footer>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

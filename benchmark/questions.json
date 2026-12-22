@@ -1,0 +1,597 @@
+{
+  "name": "campus_store_text2sql_self_contained",
+  "label": "synthetic/self-contained",
+  "version": "1.0.0",
+  "dialect": "sqlite",
+  "database_seed": 20251231,
+  "description": "为本项目手写的校园零售中文固定评测集。数据与题目均为自造，不是 Spider/BIRD/CSpider 等公开基准，不能用于声称公开基准效果。",
+  "created_for": "text2sql-agent portfolio project",
+  "categories": [
+    {"id": "basic_filter", "name_zh": "基础筛选与查询"},
+    {"id": "aggregation", "name_zh": "聚合指标"},
+    {"id": "group_sort", "name_zh": "分组、排序与TopN"},
+    {"id": "joins", "name_zh": "多表连接"},
+    {"id": "time_analysis", "name_zh": "时间分析"},
+    {"id": "subquery_cte", "name_zh": "子查询与CTE"},
+    {"id": "window", "name_zh": "窗口函数"},
+    {"id": "conditional_null", "name_zh": "条件聚合与NULL"}
+  ],
+  "questions": [
+    {
+      "id": "Q001",
+      "category": "basic_filter",
+      "difficulty": "easy",
+      "label": "synthetic/self-contained",
+      "question": "东区店在2025年11月共有多少笔订单？",
+      "gold_sql": "SELECT COUNT(*) AS order_count FROM orders o JOIN stores s ON s.store_id = o.store_id WHERE s.store_name = '东区店' AND o.order_time >= '2025-11-01 00:00:00' AND o.order_time < '2025-12-01 00:00:00'"
+    },
+    {
+      "id": "Q002",
+      "category": "basic_filter",
+      "difficulty": "easy",
+      "label": "synthetic/self-contained",
+      "question": "2025年11月通过微信支付的订单金额合计是多少元？",
+      "gold_sql": "SELECT ROUND(SUM(o.total_amount), 2) AS total_sales FROM orders o WHERE o.payment_method = '微信' AND o.order_time >= '2025-11-01 00:00:00' AND o.order_time < '2025-12-01 00:00:00'"
+    },
+    {
+      "id": "Q003",
+      "category": "basic_filter",
+      "difficulty": "easy",
+      "label": "synthetic/self-contained",
+      "question": "哪些商品属于文具品类？请列出商品名称和单价。",
+      "gold_sql": "SELECT p.product_name, p.unit_price FROM products p JOIN categories c ON c.category_id = p.category_id WHERE c.category_name = '文具' ORDER BY p.product_id"
+    },
+    {
+      "id": "Q004",
+      "category": "basic_filter",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "2025年10月1日至2025年10月7日，图书馆店卖出了多少件东方树叶茉莉花茶500ml？",
+      "gold_sql": "SELECT SUM(oi.quantity) AS units_sold FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN products p ON p.product_id = oi.product_id JOIN stores s ON s.store_id = o.store_id WHERE o.order_time >= '2025-10-01 00:00:00' AND o.order_time < '2025-10-08 00:00:00' AND s.store_name = '图书馆店' AND p.product_name = '东方树叶茉莉花茶500ml'"
+    },
+    {
+      "id": "Q005",
+      "category": "basic_filter",
+      "difficulty": "easy",
+      "label": "synthetic/self-contained",
+      "question": "金卡会员一共有多少人？",
+      "gold_sql": "SELECT COUNT(*) AS member_count FROM members WHERE member_level = '金卡'"
+    },
+    {
+      "id": "Q006",
+      "category": "basic_filter",
+      "difficulty": "easy",
+      "label": "synthetic/self-contained",
+      "question": "2025年12月的现金支付订单有多少笔？",
+      "gold_sql": "SELECT COUNT(*) AS order_count FROM orders o WHERE o.payment_method = '现金' AND o.order_time >= '2025-12-01 00:00:00' AND o.order_time < '2026-01-01 00:00:00'"
+    },
+    {
+      "id": "Q007",
+      "category": "basic_filter",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "在售商品中，有哪些商品的单价高于20元？请列出商品名称和单价，按单价从高到低排列。",
+      "gold_sql": "SELECT p.product_name, p.unit_price FROM products p WHERE p.is_active = 1 AND p.unit_price > 20 ORDER BY p.unit_price DESC, p.product_id"
+    },
+    {
+      "id": "Q008",
+      "category": "basic_filter",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "2025年第四季度，体育馆店共售出多少件零食类商品？",
+      "gold_sql": "SELECT SUM(oi.quantity) AS units_sold FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN stores s ON s.store_id = o.store_id JOIN products p ON p.product_id = oi.product_id JOIN categories c ON c.category_id = p.category_id WHERE o.order_time >= '2025-10-01 00:00:00' AND o.order_time < '2026-01-01 00:00:00' AND s.store_name = '体育馆店' AND c.category_name = '零食'"
+    },
+    {
+      "id": "Q009",
+      "category": "basic_filter",
+      "difficulty": "easy",
+      "label": "synthetic/self-contained",
+      "question": "零食品类共有多少种在售商品？",
+      "gold_sql": "SELECT COUNT(*) AS product_count FROM products p JOIN categories c ON c.category_id = p.category_id WHERE c.category_name = '零食' AND p.is_active = 1"
+    },
+    {
+      "id": "Q010",
+      "category": "aggregation",
+      "difficulty": "easy",
+      "label": "synthetic/self-contained",
+      "question": "2025年11月全部门店的总销售额是多少元？",
+      "gold_sql": "SELECT ROUND(SUM(o.total_amount), 2) AS total_sales FROM orders o WHERE o.order_time >= '2025-11-01 00:00:00' AND o.order_time < '2025-12-01 00:00:00'"
+    },
+    {
+      "id": "Q011",
+      "category": "aggregation",
+      "difficulty": "easy",
+      "label": "synthetic/self-contained",
+      "question": "2025年12月共有多少笔订单？",
+      "gold_sql": "SELECT COUNT(*) AS order_count FROM orders o WHERE o.order_time >= '2025-12-01 00:00:00' AND o.order_time < '2026-01-01 00:00:00'"
+    },
+    {
+      "id": "Q012",
+      "category": "aggregation",
+      "difficulty": "easy",
+      "label": "synthetic/self-contained",
+      "question": "2025年10月所有订单的平均客单价是多少元？（保留两位小数）",
+      "gold_sql": "SELECT ROUND(AVG(o.total_amount), 2) AS avg_order_value FROM orders o WHERE o.order_time >= '2025-10-01 00:00:00' AND o.order_time < '2025-11-01 00:00:00'"
+    },
+    {
+      "id": "Q013",
+      "category": "aggregation",
+      "difficulty": "easy",
+      "label": "synthetic/self-contained",
+      "question": "2025年9月至12月，共售出多少件商品？",
+      "gold_sql": "SELECT SUM(oi.quantity) AS units_sold FROM order_items oi JOIN orders o ON o.order_id = oi.order_id WHERE o.order_time >= '2025-09-01 00:00:00' AND o.order_time < '2026-01-01 00:00:00'"
+    },
+    {
+      "id": "Q014",
+      "category": "aggregation",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "2025年11月，饮料品类的销售额是多少元？",
+      "gold_sql": "SELECT ROUND(SUM(oi.quantity * oi.unit_price), 2) AS total_sales FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN products p ON p.product_id = oi.product_id JOIN categories c ON c.category_id = p.category_id WHERE o.order_time >= '2025-11-01 00:00:00' AND o.order_time < '2025-12-01 00:00:00' AND c.category_name = '饮料'"
+    },
+    {
+      "id": "Q015",
+      "category": "aggregation",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "2025年9月至12月，会员订单占全部订单的比例是多少？请用百分比表示，保留两位小数。",
+      "gold_sql": "SELECT ROUND(100.0 * SUM(CASE WHEN o.member_id IS NOT NULL THEN 1 ELSE 0 END) / COUNT(*), 2) AS member_order_pct FROM orders o WHERE o.order_time >= '2025-09-01 00:00:00' AND o.order_time < '2026-01-01 00:00:00'"
+    },
+    {
+      "id": "Q016",
+      "category": "aggregation",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "2025年12月，东区店平均每笔订单包含多少件商品？保留两位小数。",
+      "gold_sql": "SELECT ROUND(1.0 * SUM(oi.quantity) / COUNT(DISTINCT o.order_id), 2) AS avg_items_per_order FROM orders o JOIN stores s ON s.store_id = o.store_id JOIN order_items oi ON oi.order_id = o.order_id WHERE s.store_name = '东区店' AND o.order_time >= '2025-12-01 00:00:00' AND o.order_time < '2026-01-01 00:00:00'"
+    },
+    {
+      "id": "Q017",
+      "category": "aggregation",
+      "difficulty": "easy",
+      "label": "synthetic/self-contained",
+      "question": "2025年10月，单笔订单金额最高是多少元？",
+      "gold_sql": "SELECT ROUND(MAX(o.total_amount), 2) AS max_order_amount FROM orders o WHERE o.order_time >= '2025-10-01 00:00:00' AND o.order_time < '2025-11-01 00:00:00'"
+    },
+    {
+      "id": "Q018",
+      "category": "aggregation",
+      "difficulty": "easy",
+      "label": "synthetic/self-contained",
+      "question": "在售商品的平均单价是多少元？保留两位小数。",
+      "gold_sql": "SELECT ROUND(AVG(p.unit_price), 2) AS avg_unit_price FROM products p WHERE p.is_active = 1"
+    },
+    {
+      "id": "Q019",
+      "category": "group_sort",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "按门店统计2025年11月的销售额，从高到低排列。",
+      "gold_sql": "SELECT s.store_name, ROUND(SUM(o.total_amount), 2) AS total_sales FROM orders o JOIN stores s ON s.store_id = o.store_id WHERE o.order_time >= '2025-11-01 00:00:00' AND o.order_time < '2025-12-01 00:00:00' GROUP BY s.store_id, s.store_name ORDER BY total_sales DESC, s.store_id"
+    },
+    {
+      "id": "Q020",
+      "category": "group_sort",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "2025年第四季度，销售额最高的3个商品是什么？列出商品名称和销售额。",
+      "gold_sql": "SELECT p.product_name, ROUND(SUM(oi.quantity * oi.unit_price), 2) AS total_sales FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN products p ON p.product_id = oi.product_id WHERE o.order_time >= '2025-10-01 00:00:00' AND o.order_time < '2026-01-01 00:00:00' GROUP BY p.product_id, p.product_name ORDER BY total_sales DESC, p.product_id LIMIT 3"
+    },
+    {
+      "id": "Q021",
+      "category": "group_sort",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "2025年11月，各品类的销量分别是多少？按销量从高到低排列。",
+      "gold_sql": "SELECT c.category_name, SUM(oi.quantity) AS units_sold FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN products p ON p.product_id = oi.product_id JOIN categories c ON c.category_id = p.category_id WHERE o.order_time >= '2025-11-01 00:00:00' AND o.order_time < '2025-12-01 00:00:00' GROUP BY c.category_id, c.category_name ORDER BY units_sold DESC, c.category_id"
+    },
+    {
+      "id": "Q022",
+      "category": "group_sort",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "2025年9月至12月，每个会员等级的订单总金额是多少？按订单总金额从高到低排列。",
+      "gold_sql": "SELECT m.member_level, ROUND(SUM(o.total_amount), 2) AS total_sales FROM orders o JOIN members m ON m.member_id = o.member_id WHERE o.order_time >= '2025-09-01 00:00:00' AND o.order_time < '2026-01-01 00:00:00' GROUP BY m.member_level ORDER BY total_sales DESC, m.member_level"
+    },
+    {
+      "id": "Q023",
+      "category": "group_sort",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "2025年12月，平均客单价最高的门店是哪家？",
+      "gold_sql": "SELECT s.store_name, ROUND(AVG(o.total_amount), 2) AS avg_order_value FROM orders o JOIN stores s ON s.store_id = o.store_id WHERE o.order_time >= '2025-12-01 00:00:00' AND o.order_time < '2026-01-01 00:00:00' GROUP BY s.store_id, s.store_name ORDER BY avg_order_value DESC, s.store_id LIMIT 1"
+    },
+    {
+      "id": "Q024",
+      "category": "group_sort",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "2025年10月，销量超过30件的商品有哪些？请列出商品名称和销量。",
+      "gold_sql": "SELECT p.product_name, SUM(oi.quantity) AS units_sold FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN products p ON p.product_id = oi.product_id WHERE o.order_time >= '2025-10-01 00:00:00' AND o.order_time < '2025-11-01 00:00:00' GROUP BY p.product_id, p.product_name HAVING SUM(oi.quantity) > 30 ORDER BY units_sold DESC, p.product_id"
+    },
+    {
+      "id": "Q025",
+      "category": "group_sort",
+      "difficulty": "easy",
+      "label": "synthetic/self-contained",
+      "question": "2025年第四季度，各支付方式的订单数分别是多少？按订单数从高到低排列。",
+      "gold_sql": "SELECT o.payment_method, COUNT(*) AS order_count FROM orders o WHERE o.order_time >= '2025-10-01 00:00:00' AND o.order_time < '2026-01-01 00:00:00' GROUP BY o.payment_method ORDER BY order_count DESC, o.payment_method"
+    },
+    {
+      "id": "Q026",
+      "category": "group_sort",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "2025年11月，订单数最多的2家门店是哪两家？请列出门店名称和订单数。",
+      "gold_sql": "SELECT s.store_name, COUNT(*) AS order_count FROM orders o JOIN stores s ON s.store_id = o.store_id WHERE o.order_time >= '2025-11-01 00:00:00' AND o.order_time < '2025-12-01 00:00:00' GROUP BY s.store_id, s.store_name ORDER BY order_count DESC, s.store_id LIMIT 2"
+    },
+    {
+      "id": "Q027",
+      "category": "group_sort",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "2025年9月至12月，各品类销售额是多少？只保留销售额超过3000元的品类，并按销售额从高到低排列。",
+      "gold_sql": "SELECT c.category_name, ROUND(SUM(oi.quantity * oi.unit_price), 2) AS total_sales FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN products p ON p.product_id = oi.product_id JOIN categories c ON c.category_id = p.category_id WHERE o.order_time >= '2025-09-01 00:00:00' AND o.order_time < '2026-01-01 00:00:00' GROUP BY c.category_id, c.category_name HAVING SUM(oi.quantity * oi.unit_price) > 3000 ORDER BY total_sales DESC, c.category_id"
+    },
+    {
+      "id": "Q028",
+      "category": "joins",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "2025年11月，购买过“东方树叶茉莉花茶500ml”的会员共有多少人？",
+      "gold_sql": "SELECT COUNT(DISTINCT o.member_id) AS member_buyers FROM orders o JOIN order_items oi ON oi.order_id = o.order_id JOIN products p ON p.product_id = oi.product_id WHERE o.order_time >= '2025-11-01 00:00:00' AND o.order_time < '2025-12-01 00:00:00' AND p.product_name = '东方树叶茉莉花茶500ml' AND o.member_id IS NOT NULL"
+    },
+    {
+      "id": "Q029",
+      "category": "joins",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "图书馆店各品类的库存总量分别是多少？按库存总量从高到低排列。",
+      "gold_sql": "SELECT c.category_name, SUM(i.stock_qty) AS total_stock FROM inventory i JOIN products p ON p.product_id = i.product_id JOIN categories c ON c.category_id = p.category_id JOIN stores s ON s.store_id = i.store_id WHERE s.store_name = '图书馆店' GROUP BY c.category_id, c.category_name ORDER BY total_stock DESC, c.category_id"
+    },
+    {
+      "id": "Q030",
+      "category": "joins",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "2025年第四季度，金卡会员贡献了多少销售额？",
+      "gold_sql": "SELECT ROUND(SUM(o.total_amount), 2) AS total_sales FROM orders o JOIN members m ON m.member_id = o.member_id WHERE m.member_level = '金卡' AND o.order_time >= '2025-10-01 00:00:00' AND o.order_time < '2026-01-01 00:00:00'"
+    },
+    {
+      "id": "Q031",
+      "category": "joins",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "在售商品中，至少有一家门店库存为0的商品有哪些？请列出商品名称。",
+      "gold_sql": "SELECT DISTINCT p.product_name FROM inventory i JOIN products p ON p.product_id = i.product_id WHERE p.is_active = 1 AND i.stock_qty = 0 ORDER BY p.product_name"
+    },
+    {
+      "id": "Q032",
+      "category": "joins",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "2025年9月至12月，各门店的会员订单数分别是多少？按会员订单数从高到低排列。",
+      "gold_sql": "SELECT s.store_name, COUNT(*) AS member_order_count FROM orders o JOIN stores s ON s.store_id = o.store_id WHERE o.member_id IS NOT NULL AND o.order_time >= '2025-09-01 00:00:00' AND o.order_time < '2026-01-01 00:00:00' GROUP BY s.store_id, s.store_name ORDER BY member_order_count DESC, s.store_id"
+    },
+    {
+      "id": "Q033",
+      "category": "joins",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "列出金卡会员在2025年12月的订单号和订单金额，按订单金额从高到低排列。",
+      "gold_sql": "SELECT o.order_id, ROUND(o.total_amount, 2) AS total_amount FROM orders o JOIN members m ON m.member_id = o.member_id WHERE m.member_level = '金卡' AND o.order_time >= '2025-12-01 00:00:00' AND o.order_time < '2026-01-01 00:00:00' ORDER BY o.total_amount DESC, o.order_id"
+    },
+    {
+      "id": "Q034",
+      "category": "joins",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "2025年9月至12月，供应商为“农夫山泉”的商品共卖出了多少件？",
+      "gold_sql": "SELECT SUM(oi.quantity) AS units_sold FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN products p ON p.product_id = oi.product_id WHERE o.order_time >= '2025-09-01 00:00:00' AND o.order_time < '2026-01-01 00:00:00' AND p.supplier = '农夫山泉'"
+    },
+    {
+      "id": "Q035",
+      "category": "joins",
+      "difficulty": "hard",
+      "label": "synthetic/self-contained",
+      "question": "2025年12月，哪家门店的饮料类销售额最高？",
+      "gold_sql": "SELECT s.store_name, ROUND(SUM(oi.quantity * oi.unit_price), 2) AS total_sales FROM orders o JOIN stores s ON s.store_id = o.store_id JOIN order_items oi ON oi.order_id = o.order_id JOIN products p ON p.product_id = oi.product_id JOIN categories c ON c.category_id = p.category_id WHERE o.order_time >= '2025-12-01 00:00:00' AND o.order_time < '2026-01-01 00:00:00' AND c.category_name = '饮料' GROUP BY s.store_id, s.store_name ORDER BY total_sales DESC, s.store_id LIMIT 1"
+    },
+    {
+      "id": "Q036",
+      "category": "joins",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "哪些在售商品从未被购买过？请列出商品名称。",
+      "gold_sql": "SELECT p.product_name FROM products p WHERE p.is_active = 1 AND NOT EXISTS (SELECT 1 FROM order_items oi WHERE oi.product_id = p.product_id) ORDER BY p.product_id"
+    },
+    {
+      "id": "Q037",
+      "category": "time_analysis",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "2025年9月至12月，每个月的销售额分别是多少？按月份从早到晚排列。",
+      "gold_sql": "SELECT strftime('%Y-%m', o.order_time) AS sales_month, ROUND(SUM(o.total_amount), 2) AS total_sales FROM orders o WHERE o.order_time >= '2025-09-01 00:00:00' AND o.order_time < '2026-01-01 00:00:00' GROUP BY sales_month ORDER BY sales_month"
+    },
+    {
+      "id": "Q038",
+      "category": "time_analysis",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "2025年12月，每天的销售额分别是多少？按日期从早到晚排列。",
+      "gold_sql": "SELECT date(o.order_time) AS order_date, ROUND(SUM(o.total_amount), 2) AS total_sales FROM orders o WHERE o.order_time >= '2025-12-01 00:00:00' AND o.order_time < '2026-01-01 00:00:00' GROUP BY order_date ORDER BY order_date"
+    },
+    {
+      "id": "Q039",
+      "category": "time_analysis",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "2025年10月1日至2025年10月7日，销售额最高的是哪一天？",
+      "gold_sql": "SELECT date(o.order_time) AS order_date, ROUND(SUM(o.total_amount), 2) AS total_sales FROM orders o WHERE o.order_time >= '2025-10-01 00:00:00' AND o.order_time < '2025-10-08 00:00:00' GROUP BY order_date ORDER BY total_sales DESC, order_date LIMIT 1"
+    },
+    {
+      "id": "Q040",
+      "category": "time_analysis",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "2025年11月，订单时间在18:00及以后的订单有多少笔？",
+      "gold_sql": "SELECT COUNT(*) AS order_count FROM orders o WHERE o.order_time >= '2025-11-01 00:00:00' AND o.order_time < '2025-12-01 00:00:00' AND CAST(strftime('%H', o.order_time) AS INTEGER) >= 18"
+    },
+    {
+      "id": "Q041",
+      "category": "time_analysis",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "2025年9月至12月，每个月新增会员数是多少？按月份从早到晚排列。",
+      "gold_sql": "SELECT strftime('%Y-%m', m.join_date) AS join_month, COUNT(*) AS new_members FROM members m WHERE m.join_date >= '2025-09-01' AND m.join_date < '2026-01-01' GROUP BY join_month ORDER BY join_month"
+    },
+    {
+      "id": "Q042",
+      "category": "time_analysis",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "2025年10月，周六或周日的订单有多少笔？",
+      "gold_sql": "SELECT COUNT(*) AS order_count FROM orders o WHERE o.order_time >= '2025-10-01 00:00:00' AND o.order_time < '2025-11-01 00:00:00' AND strftime('%w', o.order_time) IN ('0', '6')"
+    },
+    {
+      "id": "Q043",
+      "category": "time_analysis",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "2025年11月，各小时的订单数分布中，订单最多的小时是几点？",
+      "gold_sql": "SELECT CAST(strftime('%H', o.order_time) AS INTEGER) AS order_hour, COUNT(*) AS order_count FROM orders o WHERE o.order_time >= '2025-11-01 00:00:00' AND o.order_time < '2025-12-01 00:00:00' GROUP BY order_hour ORDER BY order_count DESC, order_hour LIMIT 1"
+    },
+    {
+      "id": "Q044",
+      "category": "time_analysis",
+      "difficulty": "easy",
+      "label": "synthetic/self-contained",
+      "question": "2025年12月25日的销售额是多少元？",
+      "gold_sql": "SELECT ROUND(SUM(o.total_amount), 2) AS total_sales FROM orders o WHERE o.order_time >= '2025-12-25 00:00:00' AND o.order_time < '2025-12-26 00:00:00'"
+    },
+    {
+      "id": "Q045",
+      "category": "time_analysis",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "2025年9月至12月，哪个月的销售额最高？",
+      "gold_sql": "WITH monthly_sales AS (SELECT strftime('%Y-%m', o.order_time) AS sales_month, SUM(o.total_amount) AS total_sales FROM orders o WHERE o.order_time >= '2025-09-01 00:00:00' AND o.order_time < '2026-01-01 00:00:00' GROUP BY sales_month) SELECT sales_month, ROUND(total_sales, 2) AS total_sales FROM monthly_sales ORDER BY total_sales DESC, sales_month LIMIT 1"
+    },
+    {
+      "id": "Q046",
+      "category": "subquery_cte",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "2025年11月，销售额高于全部门店平均销售额的门店有哪些？请列出门店名称和销售额。",
+      "gold_sql": "WITH store_sales AS (SELECT s.store_name AS store_name, SUM(o.total_amount) AS total_sales FROM orders o JOIN stores s ON s.store_id = o.store_id WHERE o.order_time >= '2025-11-01 00:00:00' AND o.order_time < '2025-12-01 00:00:00' GROUP BY s.store_id, s.store_name) SELECT store_name, ROUND(total_sales, 2) AS total_sales FROM store_sales WHERE total_sales > (SELECT AVG(total_sales) FROM store_sales) ORDER BY total_sales DESC, store_name"
+    },
+    {
+      "id": "Q047",
+      "category": "subquery_cte",
+      "difficulty": "hard",
+      "label": "synthetic/self-contained",
+      "question": "2025年9月至12月，销售额排名前10的商品中，哪些商品属于饮料品类？请列出商品名称和销售额，按销售额从高到低排列。",
+      "gold_sql": "WITH top_products AS (SELECT p.product_id AS product_id, p.product_name AS product_name, p.category_id AS category_id, SUM(oi.quantity * oi.unit_price) AS total_sales FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN products p ON p.product_id = oi.product_id WHERE o.order_time >= '2025-09-01 00:00:00' AND o.order_time < '2026-01-01 00:00:00' GROUP BY p.product_id, p.product_name, p.category_id ORDER BY total_sales DESC, p.product_id LIMIT 10) SELECT tp.product_name, ROUND(tp.total_sales, 2) AS total_sales FROM top_products tp JOIN categories c ON c.category_id = tp.category_id WHERE c.category_name = '饮料' ORDER BY tp.total_sales DESC, tp.product_id"
+    },
+    {
+      "id": "Q048",
+      "category": "subquery_cte",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "2025年12月，订单金额高于当月平均订单金额的订单有多少笔？",
+      "gold_sql": "SELECT COUNT(*) AS order_count FROM orders o WHERE o.order_time >= '2025-12-01 00:00:00' AND o.order_time < '2026-01-01 00:00:00' AND o.total_amount > (SELECT AVG(o2.total_amount) FROM orders o2 WHERE o2.order_time >= '2025-12-01 00:00:00' AND o2.order_time < '2026-01-01 00:00:00')"
+    },
+    {
+      "id": "Q049",
+      "category": "subquery_cte",
+      "difficulty": "hard",
+      "label": "synthetic/self-contained",
+      "question": "2025年11月，消费金额高于当月会员平均消费金额的会员有哪些？请列出会员编号和消费金额，按消费金额从高到低排列。",
+      "gold_sql": "WITH member_spend AS (SELECT m.member_code AS member_code, SUM(o.total_amount) AS total_spend FROM orders o JOIN members m ON m.member_id = o.member_id WHERE o.order_time >= '2025-11-01 00:00:00' AND o.order_time < '2025-12-01 00:00:00' GROUP BY m.member_id, m.member_code) SELECT member_code, ROUND(total_spend, 2) AS total_spend FROM member_spend WHERE total_spend > (SELECT AVG(total_spend) FROM member_spend) ORDER BY total_spend DESC, member_code"
+    },
+    {
+      "id": "Q050",
+      "category": "subquery_cte",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "2025年9月至12月，至少下过3笔订单的会员有多少人？",
+      "gold_sql": "SELECT COUNT(*) AS member_count FROM (SELECT o.member_id FROM orders o WHERE o.member_id IS NOT NULL AND o.order_time >= '2025-09-01 00:00:00' AND o.order_time < '2026-01-01 00:00:00' GROUP BY o.member_id HAVING COUNT(*) >= 3) qualified_members"
+    },
+    {
+      "id": "Q051",
+      "category": "subquery_cte",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "哪些会员在2025年12月25日没有任何订单？请列出会员编号。",
+      "gold_sql": "SELECT m.member_code FROM members m WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.member_id = m.member_id AND o.order_time >= '2025-12-25 00:00:00' AND o.order_time < '2025-12-26 00:00:00') ORDER BY m.member_code"
+    },
+    {
+      "id": "Q052",
+      "category": "subquery_cte",
+      "difficulty": "hard",
+      "label": "synthetic/self-contained",
+      "question": "2025年第四季度，销售额高于文具品类销售额的品类有哪些？请列出品类名称和销售额，按销售额从高到低排列。",
+      "gold_sql": "WITH category_sales AS (SELECT c.category_name AS category_name, SUM(oi.quantity * oi.unit_price) AS total_sales FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN products p ON p.product_id = oi.product_id JOIN categories c ON c.category_id = p.category_id WHERE o.order_time >= '2025-10-01 00:00:00' AND o.order_time < '2026-01-01 00:00:00' GROUP BY c.category_id, c.category_name) SELECT category_name, ROUND(total_sales, 2) AS total_sales FROM category_sales WHERE total_sales > (SELECT total_sales FROM category_sales WHERE category_name = '文具') ORDER BY total_sales DESC, category_name"
+    },
+    {
+      "id": "Q053",
+      "category": "subquery_cte",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "2025年9月至12月，供应商为“农夫山泉”的商品中，销量最高的是哪个商品？请列出商品名称和销量。",
+      "gold_sql": "SELECT p.product_name, SUM(oi.quantity) AS units_sold FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN products p ON p.product_id = oi.product_id WHERE o.order_time >= '2025-09-01 00:00:00' AND o.order_time < '2026-01-01 00:00:00' AND p.supplier = '农夫山泉' GROUP BY p.product_id, p.product_name ORDER BY units_sold DESC, p.product_id LIMIT 1"
+    },
+    {
+      "id": "Q054",
+      "category": "subquery_cte",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "2025年11月，东区店销量最高的商品是什么？请列出商品名称和销量。",
+      "gold_sql": "SELECT p.product_name, SUM(oi.quantity) AS units_sold FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN stores s ON s.store_id = o.store_id JOIN products p ON p.product_id = oi.product_id WHERE o.order_time >= '2025-11-01 00:00:00' AND o.order_time < '2025-12-01 00:00:00' AND s.store_name = '东区店' GROUP BY p.product_id, p.product_name ORDER BY units_sold DESC, p.product_id LIMIT 1"
+    },
+    {
+      "id": "Q055",
+      "category": "window",
+      "difficulty": "hard",
+      "label": "synthetic/self-contained",
+      "question": "2025年11月，各门店销售额从高到低排名，请输出门店名称、销售额和排名。",
+      "gold_sql": "WITH store_sales AS (SELECT s.store_name AS store_name, SUM(o.total_amount) AS total_sales FROM orders o JOIN stores s ON s.store_id = o.store_id WHERE o.order_time >= '2025-11-01 00:00:00' AND o.order_time < '2025-12-01 00:00:00' GROUP BY s.store_id, s.store_name) SELECT store_name, ROUND(total_sales, 2) AS total_sales, RANK() OVER (ORDER BY total_sales DESC) AS sales_rank FROM store_sales ORDER BY sales_rank, store_name"
+    },
+    {
+      "id": "Q056",
+      "category": "window",
+      "difficulty": "hard",
+      "label": "synthetic/self-contained",
+      "question": "2025年9月至12月，每个品类销售额最高的商品及其销售额。",
+      "gold_sql": "WITH product_sales AS (SELECT c.category_name AS category_name, p.product_id AS product_id, p.product_name AS product_name, SUM(oi.quantity * oi.unit_price) AS total_sales FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN products p ON p.product_id = oi.product_id JOIN categories c ON c.category_id = p.category_id WHERE o.order_time >= '2025-09-01 00:00:00' AND o.order_time < '2026-01-01 00:00:00' GROUP BY c.category_id, c.category_name, p.product_id, p.product_name), ranked AS (SELECT product_sales.*, ROW_NUMBER() OVER (PARTITION BY category_name ORDER BY total_sales DESC, product_id) AS rn FROM product_sales) SELECT category_name, product_name, ROUND(total_sales, 2) AS total_sales FROM ranked WHERE rn = 1 ORDER BY category_name, total_sales DESC, product_id"
+    },
+    {
+      "id": "Q057",
+      "category": "window",
+      "difficulty": "hard",
+      "label": "synthetic/self-contained",
+      "question": "2025年11月，请输出每个门店的销售额及销售额占比（百分比，保留两位小数），按销售额从高到低排列。",
+      "gold_sql": "WITH store_sales AS (SELECT s.store_name AS store_name, SUM(o.total_amount) AS total_sales FROM orders o JOIN stores s ON s.store_id = o.store_id WHERE o.order_time >= '2025-11-01 00:00:00' AND o.order_time < '2025-12-01 00:00:00' GROUP BY s.store_id, s.store_name) SELECT store_name, ROUND(total_sales, 2) AS total_sales, ROUND(100.0 * total_sales / SUM(total_sales) OVER (), 2) AS sales_share_pct FROM store_sales ORDER BY total_sales DESC, store_name"
+    },
+    {
+      "id": "Q058",
+      "category": "window",
+      "difficulty": "hard",
+      "label": "synthetic/self-contained",
+      "question": "2025年9月至12月，每个品类每个月的销售额分别是多少？并计算每个品类当月销售额比上个月的变化量（本月减上月），按品类和月份排列。",
+      "gold_sql": "WITH category_monthly AS (SELECT c.category_name AS category_name, strftime('%Y-%m', o.order_time) AS sales_month, SUM(oi.quantity * oi.unit_price) AS total_sales FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN products p ON p.product_id = oi.product_id JOIN categories c ON c.category_id = p.category_id WHERE o.order_time >= '2025-09-01 00:00:00' AND o.order_time < '2026-01-01 00:00:00' GROUP BY c.category_id, c.category_name, sales_month) SELECT category_name, sales_month, ROUND(total_sales, 2) AS total_sales, ROUND(total_sales - LAG(total_sales) OVER (PARTITION BY category_name ORDER BY sales_month), 2) AS mom_change FROM category_monthly ORDER BY category_name, sales_month"
+    },
+    {
+      "id": "Q059",
+      "category": "window",
+      "difficulty": "hard",
+      "label": "synthetic/self-contained",
+      "question": "2025年11月，销售额排名前3的门店，其销售额及累计销售额占比分别是多少？请输出门店名称、销售额、累计销售额占比（百分比，保留两位小数），按销售额从高到低排列。",
+      "gold_sql": "WITH store_sales AS (SELECT s.store_name AS store_name, SUM(o.total_amount) AS total_sales FROM orders o JOIN stores s ON s.store_id = o.store_id WHERE o.order_time >= '2025-11-01 00:00:00' AND o.order_time < '2025-12-01 00:00:00' GROUP BY s.store_id, s.store_name), ranked AS (SELECT store_name, total_sales, SUM(total_sales) OVER (ORDER BY total_sales DESC, store_name ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_sales, SUM(total_sales) OVER () AS grand_total FROM store_sales) SELECT store_name, ROUND(total_sales, 2) AS total_sales, ROUND(100.0 * running_sales / grand_total, 2) AS cumulative_share_pct FROM ranked ORDER BY total_sales DESC, store_name LIMIT 3"
+    },
+    {
+      "id": "Q060",
+      "category": "window",
+      "difficulty": "hard",
+      "label": "synthetic/self-contained",
+      "question": "2025年11月，每个品类中销售额排名前2的商品是哪些？请输出品类名称、商品名称和销售额。",
+      "gold_sql": "WITH product_sales AS (SELECT c.category_name AS category_name, p.product_id AS product_id, p.product_name AS product_name, SUM(oi.quantity * oi.unit_price) AS total_sales FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN products p ON p.product_id = oi.product_id JOIN categories c ON c.category_id = p.category_id WHERE o.order_time >= '2025-11-01 00:00:00' AND o.order_time < '2025-12-01 00:00:00' GROUP BY c.category_id, c.category_name, p.product_id, p.product_name), ranked AS (SELECT product_sales.*, ROW_NUMBER() OVER (PARTITION BY category_name ORDER BY total_sales DESC, product_id) AS rn FROM product_sales) SELECT category_name, product_name, ROUND(total_sales, 2) AS total_sales FROM ranked WHERE rn <= 2 ORDER BY category_name, total_sales DESC, product_id"
+    },
+    {
+      "id": "Q061",
+      "category": "window",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "2025年11月，各支付方式的订单数及其订单占比分别是多少？请用百分比表示并保留两位小数，按订单数从高到低排列。",
+      "gold_sql": "WITH payment_orders AS (SELECT o.payment_method AS payment_method, COUNT(*) AS order_count FROM orders o WHERE o.order_time >= '2025-11-01 00:00:00' AND o.order_time < '2025-12-01 00:00:00' GROUP BY o.payment_method) SELECT payment_method, order_count, ROUND(100.0 * order_count / SUM(order_count) OVER (), 2) AS order_share_pct FROM payment_orders ORDER BY order_count DESC, payment_method"
+    },
+    {
+      "id": "Q062",
+      "category": "window",
+      "difficulty": "hard",
+      "label": "synthetic/self-contained",
+      "question": "2025年12月，每个门店中销量最高的商品是哪个？请输出门店名称、商品名称和销量。",
+      "gold_sql": "WITH store_product_sales AS (SELECT s.store_name AS store_name, p.product_id AS product_id, p.product_name AS product_name, SUM(oi.quantity) AS units_sold FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN stores s ON s.store_id = o.store_id JOIN products p ON p.product_id = oi.product_id WHERE o.order_time >= '2025-12-01 00:00:00' AND o.order_time < '2026-01-01 00:00:00' GROUP BY s.store_id, s.store_name, p.product_id, p.product_name), ranked AS (SELECT store_product_sales.*, ROW_NUMBER() OVER (PARTITION BY store_name ORDER BY units_sold DESC, product_id) AS rn FROM store_product_sales) SELECT store_name, product_name, units_sold FROM ranked WHERE rn = 1 ORDER BY store_name"
+    },
+    {
+      "id": "Q063",
+      "category": "window",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "2025年12月，按订单金额从高到低对订单进行排名，输出订单号、订单金额和排名，只取前10名。",
+      "gold_sql": "WITH ranked AS (SELECT o.order_id AS order_id, o.total_amount AS total_amount, ROW_NUMBER() OVER (ORDER BY o.total_amount DESC, o.order_id) AS amount_rank FROM orders o WHERE o.order_time >= '2025-12-01 00:00:00' AND o.order_time < '2026-01-01 00:00:00') SELECT order_id, ROUND(total_amount, 2) AS total_amount, amount_rank FROM ranked WHERE amount_rank <= 10 ORDER BY amount_rank"
+    },
+    {
+      "id": "Q064",
+      "category": "conditional_null",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "2025年11月，微信支付和支付宝支付的订单金额分别是多少元？",
+      "gold_sql": "SELECT ROUND(SUM(CASE WHEN o.payment_method = '微信' THEN o.total_amount ELSE 0 END), 2) AS wechat_sales, ROUND(SUM(CASE WHEN o.payment_method = '支付宝' THEN o.total_amount ELSE 0 END), 2) AS alipay_sales FROM orders o WHERE o.order_time >= '2025-11-01 00:00:00' AND o.order_time < '2025-12-01 00:00:00'"
+    },
+    {
+      "id": "Q065",
+      "category": "conditional_null",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "2025年9月至12月，匿名订单（member_id 为空）和会员订单的数量分别是多少笔？",
+      "gold_sql": "SELECT SUM(CASE WHEN o.member_id IS NULL THEN 1 ELSE 0 END) AS anonymous_orders, SUM(CASE WHEN o.member_id IS NOT NULL THEN 1 ELSE 0 END) AS member_orders FROM orders o WHERE o.order_time >= '2025-09-01 00:00:00' AND o.order_time < '2026-01-01 00:00:00'"
+    },
+    {
+      "id": "Q066",
+      "category": "conditional_null",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "2025年11月，各门店的销售额中有多少元来自校园卡支付？请按校园卡支付金额从高到低排列，输出门店名称和金额。",
+      "gold_sql": "SELECT s.store_name, ROUND(SUM(CASE WHEN o.payment_method = '校园卡' THEN o.total_amount ELSE 0 END), 2) AS campus_card_sales FROM orders o JOIN stores s ON s.store_id = o.store_id WHERE o.order_time >= '2025-11-01 00:00:00' AND o.order_time < '2025-12-01 00:00:00' GROUP BY s.store_id, s.store_name ORDER BY campus_card_sales DESC, s.store_id"
+    },
+    {
+      "id": "Q067",
+      "category": "conditional_null",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "2025年9月至12月，匿名订单金额占全部订单金额的百分比是多少？保留两位小数。",
+      "gold_sql": "SELECT ROUND(100.0 * SUM(CASE WHEN o.member_id IS NULL THEN o.total_amount ELSE 0 END) / SUM(o.total_amount), 2) AS anonymous_sales_pct FROM orders o WHERE o.order_time >= '2025-09-01 00:00:00' AND o.order_time < '2026-01-01 00:00:00'"
+    },
+    {
+      "id": "Q068",
+      "category": "conditional_null",
+      "difficulty": "hard",
+      "label": "synthetic/self-contained",
+      "question": "2025年12月，各门店售出的饮料、零食、乳品三类商品件数分别是多少？请输出门店名称和三类商品的销量。",
+      "gold_sql": "SELECT s.store_name, SUM(CASE WHEN c.category_name = '饮料' THEN oi.quantity ELSE 0 END) AS beverage_units, SUM(CASE WHEN c.category_name = '零食' THEN oi.quantity ELSE 0 END) AS snack_units, SUM(CASE WHEN c.category_name = '乳品' THEN oi.quantity ELSE 0 END) AS dairy_units FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN stores s ON s.store_id = o.store_id JOIN products p ON p.product_id = oi.product_id JOIN categories c ON c.category_id = p.category_id WHERE o.order_time >= '2025-12-01 00:00:00' AND o.order_time < '2026-01-01 00:00:00' GROUP BY s.store_id, s.store_name ORDER BY s.store_id"
+    },
+    {
+      "id": "Q069",
+      "category": "conditional_null",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "2025年9月至12月，各会员等级的平均客单价分别是多少元？保留两位小数。",
+      "gold_sql": "SELECT m.member_level, ROUND(AVG(o.total_amount), 2) AS avg_order_value FROM orders o JOIN members m ON m.member_id = o.member_id WHERE o.order_time >= '2025-09-01 00:00:00' AND o.order_time < '2026-01-01 00:00:00' GROUP BY m.member_level ORDER BY CASE m.member_level WHEN '普通' THEN 1 WHEN '银卡' THEN 2 WHEN '金卡' THEN 3 END"
+    },
+    {
+      "id": "Q070",
+      "category": "conditional_null",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "2025年11月，订单金额不低于50元的订单数和金额合计分别是多少？",
+      "gold_sql": "SELECT SUM(CASE WHEN o.total_amount >= 50 THEN 1 ELSE 0 END) AS order_count, ROUND(SUM(CASE WHEN o.total_amount >= 50 THEN o.total_amount ELSE 0 END), 2) AS total_sales FROM orders o WHERE o.order_time >= '2025-11-01 00:00:00' AND o.order_time < '2025-12-01 00:00:00'"
+    },
+    {
+      "id": "Q071",
+      "category": "conditional_null",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "2025年9月至12月，会员订单金额占全部订单金额的百分比是多少？保留两位小数。",
+      "gold_sql": "SELECT ROUND(100.0 * SUM(CASE WHEN o.member_id IS NOT NULL THEN o.total_amount ELSE 0 END) / SUM(o.total_amount), 2) AS member_sales_pct FROM orders o WHERE o.order_time >= '2025-09-01 00:00:00' AND o.order_time < '2026-01-01 00:00:00'"
+    },
+    {
+      "id": "Q072",
+      "category": "conditional_null",
+      "difficulty": "medium",
+      "label": "synthetic/self-contained",
+      "question": "2025年9月至12月，普通、银卡、金卡三个等级会员的订单金额分别是多少元？请按普通、银卡、金卡的顺序输出三列金额。",
+      "gold_sql": "SELECT ROUND(SUM(CASE WHEN m.member_level = '普通' THEN o.total_amount ELSE 0 END), 2) AS regular_sales, ROUND(SUM(CASE WHEN m.member_level = '银卡' THEN o.total_amount ELSE 0 END), 2) AS silver_sales, ROUND(SUM(CASE WHEN m.member_level = '金卡' THEN o.total_amount ELSE 0 END), 2) AS gold_sales FROM orders o JOIN members m ON m.member_id = o.member_id WHERE o.order_time >= '2025-09-01 00:00:00' AND o.order_time < '2026-01-01 00:00:00'"
+    }
+  ]
+}

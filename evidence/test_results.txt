@@ -1,0 +1,170 @@
+python.exe : test_database_hash_is_unchanged_after_agent_tests (test_agent.AgentTests.test_database_hash_is_unchanged_a
+fter_agent_tests) ... ok
+所在位置 行:1 字符: 184
++ ... TECODE='1'; & 'D:\python\python.exe' -m unittest discover -s tests -v ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_database_h...t_tests) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_invalid_generation_and_guard_rejection_paths (test_agent.AgentTests.test_invalid_generation_and_guard_rejection_pa
+ths) ... ok
+test_invalid_questions_and_invalid_retry_bounds_raise_value_errors (test_agent.AgentTests.test_invalid_questions_and_in
+valid_retry_bounds_raise_value_errors) ... ok
+test_offline_normal_question_returns_complete_traceable_outcome (test_agent.AgentTests.test_offline_normal_question_ret
+urns_complete_traceable_outcome) ... ok
+test_provider_errors_are_retried_then_reported_with_provider_error_status (test_agent.AgentTests.test_provider_errors_a
+re_retried_then_reported_with_provider_error_status) ... ok
+test_question_is_trimmed_and_successful_result_marks_provider (test_agent.AgentTests.test_question_is_trimmed_and_succe
+ssful_result_marks_provider) ... ok
+test_retries_are_bounded_at_two_and_failure_trace_has_three_attempts (test_agent.AgentTests.test_retries_are_bounded_at
+_two_and_failure_trace_has_three_attempts) ... ok
+test_retry_after_guard_rejection_and_database_unchanged (test_agent.AgentTests.test_retry_after_guard_rejection_and_dat
+abase_unchanged) ... ok
+test_retry_after_real_execution_error_uses_feedback_and_succeeds (test_agent.AgentTests.test_retry_after_real_execution
+_error_uses_feedback_and_succeeds) ... ok
+test_timeout_is_mapped_to_timeout_status_in_trace (test_agent.AgentTests.test_timeout_is_mapped_to_timeout_status_in_tr
+ace) ... ok
+test_zero_retries_is_the_single_attempt_baseline (test_agent.AgentTests.test_zero_retries_is_the_single_attempt_baselin
+e) ... ok
+test_ask_does_not_modify_business_database (test_api.APITests.test_ask_does_not_modify_business_database) ... ok
+test_ask_success_shape_provider_marking_and_result (test_api.APITests.test_ask_success_shape_provider_marking_and_resul
+t) ... ok
+test_ask_unsupported_question_fails_honestly_with_trace (test_api.APITests.test_ask_unsupported_question_fails_honestly
+_with_trace) ... ok
+test_ask_validation_errors_and_provider_unavailable (test_api.APITests.test_ask_validation_errors_and_provider_unavaila
+ble) ... ok
+test_configured_llm_is_reported_by_health_without_leaking_key (test_api.APITests.test_configured_llm_is_reported_by_hea
+lth_without_leaking_key) ... ok
+test_database_hash_is_unchanged_after_all_api_tests (test_api.APITests.test_database_hash_is_unchanged_after_all_api_te
+sts) ... ok
+test_eval_get_before_archive_and_post_run_does_not_overwrite_archive (test_api.APITests.test_eval_get_before_archive_an
+d_post_run_does_not_overwrite_archive) ... ok
+test_eval_request_validation_and_provider_unavailable (test_api.APITests.test_eval_request_validation_and_provider_unav
+ailable) ... ok
+test_health_reports_offline_default_and_unconfigured_llm (test_api.APITests.test_health_reports_offline_default_and_unc
+onfigured_llm) ... ok
+test_history_db_and_business_db_must_not_be_the_same_file (test_api.APITests.test_history_db_and_business_db_must_not_b
+e_the_same_file) ... ok
+test_history_persists_history_id_across_requests_and_app_restart (test_api.APITests.test_history_persists_history_id_ac
+ross_requests_and_app_restart) ... ok
+test_home_serves_self_contained_offline_frontend (test_api.APITests.test_home_serves_self_contained_offline_frontend) .
+.. ok
+test_all_gold_sql_are_guarded_and_executable_without_truncation (test_benchmark.BenchmarkTests.test_all_gold_sql_are_gu
+arded_and_executable_without_truncation) ... ok
+test_benchmark_description_is_explicitly_not_public (test_benchmark.BenchmarkTests.test_benchmark_description_is_explic
+itly_not_public) ... ok
+test_benchmark_shape_labels_and_categories (test_benchmark.BenchmarkTests.test_benchmark_shape_labels_and_categories) .
+.. ok
+test_offline_provider_answers_every_benchmark_question_correctly (test_benchmark.BenchmarkTests.test_offline_provider_a
+nswers_every_benchmark_question_correctly) ... ok
+test_offline_provider_is_deterministic_and_declares_not_llm (test_benchmark.BenchmarkTests.test_offline_provider_is_det
+erministic_and_declares_not_llm) ... ok
+test_unmatched_natural_language_is_explicitly_not_covered (test_benchmark.BenchmarkTests.test_unmatched_natural_languag
+e_is_explicitly_not_covered) ... ok
+test_full_evaluation_metrics_methods_and_categories (test_evaluation.EvaluationTests.test_full_evaluation_metrics_metho
+ds_and_categories) ... ok
+test_load_benchmark_rejects_invalid_shapes_labels_and_duplicates (test_evaluation.EvaluationTests.test_load_benchmark_r
+ejects_invalid_shapes_labels_and_duplicates) ... ok
+test_markdown_and_evidence_files_are_generated_from_report (test_evaluation.EvaluationTests.test_markdown_and_evidence_
+files_are_generated_from_report) ... ok
+test_missing_evidence_is_reported_by_loading_functions (test_evaluation.EvaluationTests.test_missing_evidence_is_report
+ed_by_loading_functions) ... ok
+test_percentile_uses_linear_interpolation (test_evaluation.EvaluationTests.test_percentile_uses_linear_interpolation) .
+.. ok
+test_report_has_honest_limitations_and_no_api_key (test_evaluation.EvaluationTests.test_report_has_honest_limitations_a
+nd_no_api_key) ... ok
+test_rows_match_handles_multiset_order_tolerance_and_column_count (test_evaluation.EvaluationTests.test_rows_match_hand
+les_multiset_order_tolerance_and_column_count) ... ok
+test_safety_probes_cover_required_attacks_and_leave_database_unchanged (test_evaluation.EvaluationTests.test_safety_pro
+bes_cover_required_attacks_and_leave_database_unchanged) ... ok
+test_allowed_cte_shadowing_table_works_without_guard (test_executor.ExecutorTests.test_allowed_cte_shadowing_table_work
+s_without_guard) ... ok
+test_database_hash_is_unchanged_after_all_tests (test_executor.ExecutorTests.test_database_hash_is_unchanged_after_all_
+tests) ... ok
+test_default_max_rows_applies_to_broad_select (test_executor.ExecutorTests.test_default_max_rows_applies_to_broad_selec
+t) ... ok
+test_exact_row_limit_is_not_marked_truncated (test_executor.ExecutorTests.test_exact_row_limit_is_not_marked_truncated)
+ ... ok
+test_invalid_arguments_and_sql_errors_are_reported (test_executor.ExecutorTests.test_invalid_arguments_and_sql_errors_a
+re_reported) ... ok
+test_max_rows_truncates_and_sets_flag (test_executor.ExecutorTests.test_max_rows_truncates_and_sets_flag) ... ok
+test_out_of_range_limit_values_are_rejected_at_construction (test_executor.ExecutorTests.test_out_of_range_limit_values
+_are_rejected_at_construction) ... ok
+test_query_timeout_is_enforced_by_progress_handler (test_executor.ExecutorTests.test_query_timeout_is_enforced_by_progr
+ess_handler) ... ok
+test_read_only_connection_and_authorizer_block_writes_without_guard (test_executor.ExecutorTests.test_read_only_connect
+ion_and_authorizer_block_writes_without_guard) ... ok
+test_runtime_rejection_has_guard_style_code_for_authorizer (test_executor.ExecutorTests.test_runtime_rejection_has_guar
+d_style_code_for_authorizer) ... ok
+test_select_returns_columns_rows_and_timing (test_executor.ExecutorTests.test_select_returns_columns_rows_and_timing) .
+.. ok
+test_values_are_json_safe_and_blobs_are_represented_safely (test_executor.ExecutorTests.test_values_are_json_safe_and_b
+lobs_are_represented_safely) ... ok
+test_add_list_count_newest_first_and_json_roundtrip (test_history.HistoryTests.test_add_list_count_newest_first_and_jso
+n_roundtrip) ... ok
+test_clear_empties_history_without_touching_other_files (test_history.HistoryTests.test_clear_empties_history_without_t
+ouching_other_files) ... ok
+test_failed_outcome_without_result_is_stored (test_history.HistoryTests.test_failed_outcome_without_result_is_stored) .
+.. ok
+test_history_persists_across_store_instances (test_history.HistoryTests.test_history_persists_across_store_instances) .
+.. ok
+test_limit_is_clamped_and_empty_store_is_empty (test_history.HistoryTests.test_limit_is_clamped_and_empty_store_is_empt
+y) ... ok
+test_feedback_is_included_in_retry_prompt (test_openai_provider.OpenAICompatibleProviderTests.test_feedback_is_included
+_in_retry_prompt) ... ok
+test_http_error_becomes_provider_error_without_leaking_key (test_openai_provider.OpenAICompatibleProviderTests.test_htt
+p_error_becomes_provider_error_without_leaking_key) ... ok
+test_malformed_responses_become_provider_error (test_openai_provider.OpenAICompatibleProviderTests.test_malformed_respo
+nses_become_provider_error) ... ok
+test_network_exception_becomes_provider_error (test_openai_provider.OpenAICompatibleProviderTests.test_network_exceptio
+n_becomes_provider_error) ... ok
+test_plain_content_and_base_url_already_ending_in_chat_completions (test_openai_provider.OpenAICompatibleProviderTests.
+test_plain_content_and_base_url_already_ending_in_chat_completions) ... ok
+test_provider_declares_llm_kind_and_requires_settings (test_openai_provider.OpenAICompatibleProviderTests.test_provider
+_declares_llm_kind_and_requires_settings) ... ok
+test_request_contract_auth_header_schema_and_fenced_sql_extraction (test_openai_provider.OpenAICompatibleProviderTests.
+test_request_contract_auth_header_schema_and_fenced_sql_extraction) ... ok
+test_aliases_and_unknown_provider_errors (test_providers.ProviderSelectionTests.test_aliases_and_unknown_provider_error
+s) ... ok
+test_explicit_llm_request_without_config_does_not_fall_back (test_providers.ProviderSelectionTests.test_explicit_llm_re
+quest_without_config_does_not_fall_back) ... ok
+test_extract_sql_from_text_handles_plain_and_fenced_responses (test_providers.ProviderSelectionTests.test_extract_sql_f
+rom_text_handles_plain_and_fenced_responses) ... ok
+test_openai_configured_auto_selects_llm_but_explicit_offline_is_honoured (test_providers.ProviderSelectionTests.test_op
+enai_configured_auto_selects_llm_but_explicit_offline_is_honoured) ... ok
+test_partial_configuration_is_still_unavailable (test_providers.ProviderSelectionTests.test_partial_configuration_is_st
+ill_unavailable) ... ok
+test_provider_base_contract_and_sql_generation_value_object (test_providers.ProviderSelectionTests.test_provider_base_c
+ontract_and_sql_generation_value_object) ... ok
+test_unconfigured_defaults_to_offline_and_lists_missing_env_names (test_providers.ProviderSelectionTests.test_unconfigu
+red_defaults_to_offline_and_lists_missing_env_names) ... ok
+test_allows_select_cte_window_and_trailing_semicolon (test_sql_guard.SQLGuardTests.test_allows_select_cte_window_and_tr
+ailing_semicolon) ... ok
+test_cte_can_shadow_a_whitelisted_table_name (test_sql_guard.SQLGuardTests.test_cte_can_shadow_a_whitelisted_table_name
+) ... ok
+test_enforces_length_token_and_input_limits (test_sql_guard.SQLGuardTests.test_enforces_length_token_and_input_limits) 
+... ok
+test_forbidden_keyword_is_case_insensitive (test_sql_guard.SQLGuardTests.test_forbidden_keyword_is_case_insensitive) ..
+. ok
+test_guard_accepts_parameterless_limit_and_strings (test_sql_guard.SQLGuardTests.test_guard_accepts_parameterless_limit
+_and_strings) ... ok
+test_recursive_cte_name_is_allowed_in_from (test_sql_guard.SQLGuardTests.test_recursive_cte_name_is_allowed_in_from) ..
+. ok
+test_rejects_ddl_and_dml (test_sql_guard.SQLGuardTests.test_rejects_ddl_and_dml) ... ok
+test_rejects_forbidden_keywords_hidden_in_with_cte (test_sql_guard.SQLGuardTests.test_rejects_forbidden_keywords_hidden
+_in_with_cte) ... ok
+test_rejects_malformed_or_empty_sql (test_sql_guard.SQLGuardTests.test_rejects_malformed_or_empty_sql) ... ok
+test_rejects_multiple_statements (test_sql_guard.SQLGuardTests.test_rejects_multiple_statements) ... ok
+test_rejects_unauthorized_tables_and_metadata (test_sql_guard.SQLGuardTests.test_rejects_unauthorized_tables_and_metada
+ta) ... ok
+test_rejects_unknown_functions_at_guard_or_runtime (test_sql_guard.SQLGuardTests.test_rejects_unknown_functions_at_guar
+d_or_runtime) ... ok
+test_semicolons_and_keywords_inside_strings_or_comments_are_ignored (test_sql_guard.SQLGuardTests.test_semicolons_and_k
+eywords_inside_strings_or_comments_are_ignored) ... ok
+test_window_and_aggregate_functions_used_by_gold_are_whitelisted (test_sql_guard.SQLGuardTests.test_window_and_aggregat
+e_functions_used_by_gold_are_whitelisted) ... ok
+
+----------------------------------------------------------------------
+Ran 82 tests in 2.765s
+
+OK

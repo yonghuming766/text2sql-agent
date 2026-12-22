@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.tmp
+.venv/
+venv/
+.env
+.test_tmp/
+.coverage
+htmlcov/
+data/history.db
+data/history.db-*
+data/campus_store.db.tmp

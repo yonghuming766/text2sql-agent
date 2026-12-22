@@ -1,0 +1,98 @@
+{
+  "started_at": "2026-12-22T12:13:02+00:00",
+  "base_url": "http://127.0.0.1:64083",
+  "command": "D:\\python\\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 64083",
+  "python": "D:\\python\\python.exe",
+  "checks": [
+    {
+      "method": "GET",
+      "path": "/",
+      "status_code": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 9429,
+      "contains_title": true
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "status_code": 200,
+      "service_status": "ok",
+      "default_provider": "offline_rules",
+      "llm_configured": false,
+      "table_counts": {
+        "categories": 7,
+        "inventory": 210,
+        "members": 60,
+        "order_items": 3355,
+        "orders": 1500,
+        "products": 42,
+        "stores": 5
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/ask",
+      "status_code": 200,
+      "question": "2025年9月至12月，每个品类每个月的销售额分别是多少？并计算每个品类当月销售额比上个月的变化量（本月减上月），按品类和月份排列。",
+      "status": "ok",
+      "provider": {
+        "id": "offline_rules",
+        "kind": "offline_rule_based",
+        "display_name": "离线规则/模板 provider（非 LLM）",
+        "is_llm": false,
+        "model": null
+      },
+      "attempts": 1,
+      "sql": "WITH category_monthly AS (\n    SELECT c.category_name AS category_name,\n           strftime('%Y-%m', o.order_time) AS sales_month,\n           SUM(oi.quantity * oi.unit_price) AS total_sales\n    FROM order_items oi\n    JOIN orders o ON o.order_id = oi.order_id\n    JOIN products p ON p.product_id = oi.product_id\n    JOIN categories c ON c.category_id = p.category_id\n    WHERE o.order_time >= '2025-09-01 00:00:00' AND o.order_time < '2026-01-01 00:00:00'\n    GROUP BY c.category_id, c.category_name, sales_month\n)\nSELECT category_name, sales_month,\n       ROUND(total_sales, 2) AS total_sales,\n       ROUND(total_sales - LAG(total_sales) OVER (\n           PARTITION BY category_name ORDER BY sales_month\n       ), 2) AS mom_change\nFROM category_monthly\nORDER BY category_name, sales_month",
+      "row_count": 28,
+      "columns": [
+        "category_name",
+        "sales_month",
+        "total_sales",
+        "mom_change"
+      ],
+      "summary": "查询成功，返回 28 行。首行：category_name=乳品，sales_month=2025-09，total_sales=713.9，mom_change=NULL。",
+      "trace": [
+        {
+          "attempt": 1,
+          "sql": "WITH category_monthly AS (\n    SELECT c.category_name AS category_name,\n           strftime('%Y-%m', o.order_time) AS sales_month,\n           SUM(oi.quantity * oi.unit_price) AS total_sales\n    FROM order_items oi\n    JOIN orders o ON o.order_id = oi.order_id\n    JOIN products p ON p.product_id = oi.product_id\n    JOIN categories c ON c.category_id = p.category_id\n    WHERE o.order_time >= '2025-09-01 00:00:00' AND o.order_time < '2026-01-01 00:00:00'\n    GROUP BY c.category_id, c.category_name, sales_month\n)\nSELECT category_name, sales_month,\n       ROUND(total_sales, 2) AS total_sales,\n       ROUND(total_sales - LAG(total_sales) OVER (\n           PARTITION BY category_name ORDER BY sales_month\n       ), 2) AS mom_change\nFROM category_monthly\nORDER BY category_name, sales_month",
+          "status": "ok",
+          "latency_ms": 5.367,
+          "error": null,
+          "provider": "offline_rules",
+          "template": "category_monthly_mom"
+        }
+      ],
+      "history_id": 1
+    },
+    {
+      "method": "GET",
+      "path": "/eval",
+      "status_code": 200,
+      "available": true,
+      "report_path": "evidence/eval_report.json",
+      "generated_at": "2026-12-22T12:13:01Z"
+    },
+    {
+      "method": "POST",
+      "path": "/eval",
+      "status_code": 200,
+      "persisted": false,
+      "question_count": 72,
+      "agent_execution_accuracy_pct": 100.0,
+      "safety_blocked": 20,
+      "safety_total": 20
+    },
+    {
+      "method": "GET",
+      "path": "/history?limit=5",
+      "status_code": 200,
+      "total": 1,
+      "first_question": "2025年9月至12月，每个品类每个月的销售额分别是多少？并计算每个品类当月销售额比上个月的变化量（本月减上月），按品类和月份排列。"
+    }
+  ],
+  "process_terminated": true,
+  "port_closed_after_shutdown": true,
+  "process_exit_code": 1,
+  "finished_at": "2026-12-22T12:13:04+00:00"
+}

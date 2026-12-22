@@ -1,0 +1,6 @@
+# Runtime dependencies only; all of these are pre-installed in the target env.
+# Python standard library supplies sqlite3, unittest, argparse and the HTTP server glue.
+fastapi==0.111.0
+uvicorn==0.29.0
+pydantic==2.7.0
+httpx==0.28.1
