@@ -1,4 +1,4 @@
-Built database: C:\Users\lifangke\Documents\deepseek-harness\default-workspace\projects\text2sql-agent\data\campus_store.db
+Built database: data\campus_store.db
 Seed: 20251231
   stores: 5
   categories: 7

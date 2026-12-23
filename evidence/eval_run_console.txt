@@ -3,6 +3,6 @@ Benchmark: 72 questions, label=synthetic/self-contained
 baseline_direct: EA=100.00%, first_attempt=100.00%, avg_attempts=1.0, P50=0.734 ms, P95=2.368 ms
 agent_loop: EA=100.00%, first_attempt=100.00%, avg_attempts=1.0, P50=0.732 ms, P95=2.283 ms
 Safety: blocked=20/20, executed_unsafe=0, timeout_blocked=True, row_limit_enforced=True, db_unchanged=True
-json: C:\Users\lifangke\Documents\deepseek-harness\default-workspace\projects\text2sql-agent\evidence\eval_report.json
-markdown: C:\Users\lifangke\Documents\deepseek-harness\default-workspace\projects\text2sql-agent\evidence\eval_report.md
-security: C:\Users\lifangke\Documents\deepseek-harness\default-workspace\projects\text2sql-agent\evidence\security_report.json
+json: evidence\eval_report.json
+markdown: evidence\eval_report.md
+security: evidence\security_report.json
