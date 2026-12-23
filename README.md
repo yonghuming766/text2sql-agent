@@ -1,5 +1,7 @@
 # Campus Insight：可审计、可评测的 Text-to-SQL 数据分析 Agent
 
+**GitHub 仓库：<https://github.com/yonghuming766/text2sql-agent>**
+
 > **先读这一段（真实性声明）**
 >
 > - 本项目默认且唯一实际跑过评测的是 **`offline_rules`：手写规则/模板 + 领域词典的离线确定性 provider，不是 LLM**。下面所有准确率数字都来自它，只代表在这个自造题集上的规则覆盖与工程链路自查。
